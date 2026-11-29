@@ -23,15 +23,7 @@ public class Graph {
         return destinations.getOrDefault(airport, Collections.emptySet());
     }
 
-    public int airportCount() {
-        return destinations.size();
-    }
+    
 
-    public int connectionCount() {
-        int total = 0;
-        for (Set<String> set : destinations.values()) {
-            total += set.size();
-        }
-        return total;
-    }
+    
 }
