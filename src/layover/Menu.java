@@ -38,6 +38,7 @@ public class Menu {
                 case "6" -> markVisited();
                 case "7" -> changeWeight();
                 case "8" -> setHomeAirport();
+                case "9" -> showSensitivity();
                 case "0" -> running = false;
                 default -> System.out.println("Please enter a number from the menu.");
             }
@@ -57,24 +58,42 @@ public class Menu {
         System.out.println("6. Mark a place as visited");
         System.out.println("7. Change a scoring weight");
         System.out.println("8. Set my home airport");
+        System.out.println("9. See how my ranking changes with different weights");
         System.out.println("0. Quit");
     }
 
     private void rankTrips() {
-        String home = requireHomeAirport();
-        if (home.isEmpty()) {
+        if (!readyToPlan()) {
             return;
+        }
+        System.out.println("Weights: " + describeWeights());
+        TripPrinter.printRanking(Scorer.rank(planTrips(), data.config.getWeights()));
+    }
+
+    private void showSensitivity() {
+        if (!readyToPlan()) {
+            return;
+        }
+        System.out.println("Weights: " + describeWeights());
+        TripPrinter.printSensitivity(Sensitivity.analyze(planTrips(), data.config.getWeights()));
+    }
+
+    // Ranking and sensitivity both need a home airport and at least one destination.
+    private boolean readyToPlan() {
+        if (requireHomeAirport().isEmpty()) {
+            return false;
         }
         if (data.bucketList.isEmpty()) {
             System.out.println("Your bucket list is empty. Add a destination from the menu.");
-            return;
+            return false;
         }
-        TravelModel model = new TravelModel(data.config, data.airports);
-        List<TripOption> options = TripPlanner.plan(home, data.bucketList, data.visited,
-                data.airports, data.finder, model);
+        return true;
+    }
 
-        System.out.println("Weights: " + describeWeights());
-        TripPrinter.printRanking(Scorer.rank(options, data.config.getWeights()));
+    private List<TripOption> planTrips() {
+        TravelModel model = new TravelModel(data.config, data.airports);
+        return TripPlanner.plan(data.config.getHomeAirport(), data.bucketList, data.visited,
+                data.airports, data.finder, model);
     }
 
     private void lookUpRoute() {
