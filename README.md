@@ -168,7 +168,7 @@ time.layover_hours=1.5
 
 ## Demo
 
-[Watch the video walkthrough](ADD-VIDEO-LINK-HERE)
+[Watch the video walkthrough](https://youtu.be/cSwwG6w3750?si=5LmwIs2DU-JE630G)
 
 ## Credits
 
